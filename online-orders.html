@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Online Orders | Jufelix</title>
+    <link rel="stylesheet" href="assets/css/variables.css" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/refresh.css?v=20261231" />
+  </head>
+  <body>
+    <aside id="sidebar" class="sidebar"></aside>
+    <main class="main-content">
+      <div id="topbar" class="topbar"></div>
+      <div class="orders-page">
+        <div class="orders-heading">
+          <div>
+            <h1>Online orders</h1>
+            <p>Review requests from your store and follow up with customers.</p>
+          </div>
+          <a href="catalogue.html" target="_blank" rel="noopener" class="btn"
+            >Open online store ↗</a
+          >
+        </div>
+        <p id="ordersMessage" class="orders-message" role="status">
+          Checking your administrator account…
+        </p>
+        <section id="orderControls" hidden>
+          <div class="orders-filters">
+            <label
+              >Find an order<input
+                type="search"
+                id="orderSearch"
+                placeholder="Name, phone or reference" /></label
+            ><label
+              >Status<select id="orderFilter">
+                <option value="">All statuses</option>
+                <option value="new">New</option>
+                <option value="contacted">Contacted</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="fulfilled">Fulfilled</option>
+                <option value="cancelled">Cancelled</option>
+              </select></label
+            ><button id="refreshOrders">Refresh</button>
+          </div>
+          <p>
+            Order requests do not reserve stock or record a sale. Complete
+            confirmed purchases through Sales / POS.
+          </p>
+          <div id="onlineOrders"></div>
+          <button id="moreOrders" hidden>Load older orders</button>
+        </section>
+        <a href="login.html" id="ordersSignIn" hidden>Sign in to Jufelix</a>
+      </div>
+    </main>
+    <script src="config/firebase-config.js?v=1301"></script>
+    <script src="config/shop-config.js?v=20261231"></script>
+    <script src="js/core/permissions.js"></script>
+    <script src="js/core/theme.js"></script>
+    <script src="js/components/sidebar.js?v=20261231"></script>
+    <script src="js/components/topbar.js?v=20261231"></script>
+    <script defer src="js/components/experience.js?v=20261231"></script>
+    <script type="module" src="js/modules/online-orders.js?v=20261231"></script>
+  </body>
+</html>

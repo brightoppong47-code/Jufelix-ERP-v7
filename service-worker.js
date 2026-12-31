@@ -28,11 +28,11 @@
 ========================================== */
 
 const CACHE_VERSION =
-    "v14";
+    "v15";
 
 
 const ERP_BUILD =
-    "1213";
+    "1214";
 
 
 const CACHE_PREFIX =
@@ -49,6 +49,17 @@ const CACHE_NAME =
 ========================================== */
 
 const CORE_FILES = [
+    "./online-orders.html",
+    "./catalogue.html",
+    "./catalogue-admin.html",
+    "./assets/css/refresh.css",
+    "./assets/css/catalogue.css",
+    "./config/shop-config.js",
+    "./js/core/shop-api.js",
+    "./js/components/experience.js",
+    "./js/modules/catalogue.js",
+    "./js/modules/catalogue-admin.js",
+    "./js/modules/online-orders.js",
 
     /* ======================================
        ROOT / PAGES

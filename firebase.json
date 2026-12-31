@@ -1,0 +1,9 @@
+{
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "jufelix-shop",
+      "ignore": ["node_modules", "*-debug.log"]
+    }
+  ]
+}
