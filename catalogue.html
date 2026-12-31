@@ -1,13 +1,251 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#321048"><title>Shop the Catalogue | Jufelix Services</title><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="stylesheet" href="./assets/css/catalogue.css?v=2"></head><body>
-<header><div><strong>Jufelix Services</strong><small>Browse. Choose. Order on WhatsApp.</small></div><a class="btn gold" href="https://wa.me/233244252983" target="_blank" rel="noopener noreferrer">Chat with us</a></header>
-<main class="wrap"><section class="hero"><div class="eyebrow">The Jufelix Collection</div><h1>Everyday favourites.<br>One easy order.</h1><p>Browse our products and build your order. Send it to our team on WhatsApp for availability, delivery and payment confirmation.</p><span>WhatsApp: +233 24 425 2983</span></section>
-<div class="toolbar"><label>Find a product<input type="search" id="search" placeholder="Search names, categories or descriptions"></label><label>Category<select id="category"><option value="">All Categories</option></select></label></div>
-<p id="status" class="notice" role="status">Loading the first products...</p><p id="count" class="muted"></p><div id="products" class="grid" aria-live="polite"><article class="card skeleton"><div class="photo"></div><div class="content"></div></article><article class="card skeleton"><div class="photo"></div><div class="content"></div></article><article class="card skeleton"><div class="photo"></div><div class="content"></div></article><article class="card skeleton"><div class="photo"></div><div class="content"></div></article><article class="card skeleton"><div class="photo"></div><div class="content"></div></article><article class="card skeleton"><div class="photo"></div><div class="content"></div></article></div>
-<p class="muted">Orders are requests, not confirmed purchases. Delivery fees and any applicable discounts are confirmed by our team. No online payment is taken on this page.</p></main>
-<div class="cartbar"><span id="cartSummary">0 items • GHS 0.00</span><button id="review" disabled>Review order</button></div>
-<dialog id="orderDialog" aria-labelledby="orderTitle"><h2 id="orderTitle">Your WhatsApp order</h2><div id="orderRows"></div>
-<label>Your name (optional)<input id="customerName" maxlength="100" autocomplete="name"></label>
-<label>Delivery area or pickup request (optional)<textarea id="location" maxlength="300" placeholder="e.g. Delivery to... / I will collect"></textarea></label>
-<p class="muted">These details will be included in WhatsApp, not saved to the ERP by this page. Opening WhatsApp does not send the message automatically; review it and tap Send there.</p>
-<p id="orderMessage" role="status"></p><div class="actions"><button id="send">Continue to WhatsApp</button><button class="secondary" id="close">Continue browsing</button></div></dialog>
-<script src="./config/firebase-config.js?v=1301"></script><script type="module" src="./js/modules/catalogue.js?v=2"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#321048" />
+    <meta
+      name="description"
+      content="Explore the Jufelix collection. Build your order and send a request to our team for collection or delivery."
+    />
+    <title>Online Store | Jufelix Services</title>
+    <link rel="icon" href="assets/icons/icon-192.png" />
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+    <link
+      rel="preconnect"
+      href="https://firestore.googleapis.com"
+      crossorigin
+    />
+    <link rel="stylesheet" href="assets/css/catalogue.css?v=20261231" />
+  </head>
+  <body class="store-page">
+    <a class="skip" href="#catalogue">Skip to products</a>
+    <header class="store-header">
+      <a class="store-brand" href="catalogue.html"
+        ><img
+          src="assets/icons/icon-192.png"
+          alt=""
+          width="46"
+          height="46"
+        /><span
+          ><strong>Jufelix Services</strong
+          ><small>Your everyday collection</small></span
+        ></a
+      >
+      <nav aria-label="Store navigation">
+        <a
+          href="https://wa.me/233244252983"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="chat-link"
+          >Contact us</a
+        ><button id="headerCart" class="gold">
+          Your order <span id="cartCount">0</span>
+        </button>
+      </nav>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">Welcome to Jufelix</div>
+          <h1>Find your favourites.<br />We’ll take it from here.</h1>
+          <p>
+            Explore the collection, add what you love and send an order request.
+            Our team will help with the rest.
+          </p>
+          <a class="btn gold" href="#catalogue"
+            >Explore the collection <span aria-hidden="true">↗</span></a
+          ><span class="hero-note"
+            >Pickup or delivery · Friendly local service</span
+          >
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-ring"></div>
+          <div class="art-tile tile-one">J<span>JUFELIX</span></div>
+          <div class="art-tile tile-two">
+            Selected<br />for you.<span>THE COLLECTION</span>
+          </div>
+          <span class="art-spark">✦</span>
+        </div>
+      </section>
+      <div class="service-strip">
+        <span><b>01</b> Browse &amp; choose</span
+        ><span><b>02</b> Send your request</span
+        ><span><b>03</b> We confirm with you</span>
+      </div>
+      <section id="catalogue" aria-labelledby="catalogueTitle">
+        <div class="section-heading">
+          <div class="eyebrow">Discover something you love</div>
+          <h2 id="catalogueTitle">Shop the collection</h2>
+          <p>Easy to browse. Simple to order.</p>
+        </div>
+        <div class="toolbar">
+          <label class="search-field"
+            >Search products<input
+              type="search"
+              id="search"
+              placeholder="What are you looking for?"
+              autocomplete="off" /></label
+          ><label
+            >Category<select id="category">
+              <option value="">All categories</option>
+            </select></label
+          ><label
+            >Sort by<select id="sort">
+              <option value="name">Name: A to Z</option>
+              <option value="price-low">Price: low to high</option>
+              <option value="price-high">Price: high to low</option>
+            </select></label
+          >
+        </div>
+        <div class="catalogue-meta">
+          <p id="count" role="status">Getting the collection ready…</p>
+          <label class="availability"
+            ><input type="checkbox" id="availableOnly" /> Available items
+            only</label
+          ><button class="text-button" id="clearFilters" hidden>
+            Clear filters
+          </button>
+        </div>
+        <p id="status" class="notice" role="status">
+          Loading the first products…
+        </p>
+        <button class="secondary" id="retry" hidden>Retry loading</button>
+        <div id="products" class="grid" aria-busy="true">
+          <article class="card skeleton" aria-hidden="true">
+            <div class="photo"></div>
+            <div class="content"></div>
+          </article>
+          <article class="card skeleton" aria-hidden="true">
+            <div class="photo"></div>
+            <div class="content"></div>
+          </article>
+          <article class="card skeleton" aria-hidden="true">
+            <div class="photo"></div>
+            <div class="content"></div>
+          </article>
+          <article class="card skeleton" aria-hidden="true">
+            <div class="photo"></div>
+            <div class="content"></div>
+          </article>
+        </div>
+        <div class="more-wrap">
+          <button id="more" class="secondary" hidden>Show more products</button>
+        </div>
+      </section>
+      <section class="help-panel">
+        <div>
+          <h2>A little help choosing?</h2>
+          <p>Ask our team about a product, pickup or delivery.</p>
+        </div>
+        <a
+          class="btn secondary"
+          href="https://wa.me/233244252983"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Chat on WhatsApp ↗</a
+        >
+      </section>
+      <footer>
+        <strong>Jufelix Services</strong>
+        <p>+233 24 425 2983</p>
+        <p>
+          Requests are confirmed by our team. Delivery fees and final
+          availability are confirmed before payment.
+        </p>
+      </footer>
+    </main>
+    <div class="cartbar">
+      <div>
+        <small>Your order</small
+        ><strong id="cartSummary">0 items · GHS 0.00</strong>
+      </div>
+      <button id="review" disabled>
+        Review order <span aria-hidden="true">→</span>
+      </button>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <dialog id="productDialog" aria-labelledby="productTitle">
+      <button
+        class="dialog-close secondary"
+        id="closeProduct"
+        aria-label="Close product details"
+      >
+        ×
+      </button>
+      <div id="productDetail"></div>
+    </dialog>
+    <dialog id="orderDialog" aria-labelledby="orderTitle">
+      <div class="dialog-heading">
+        <div>
+          <div class="eyebrow">One step closer</div>
+          <h2 id="orderTitle">Your order request</h2>
+        </div>
+        <button
+          class="dialog-close secondary"
+          id="close"
+          aria-label="Close order"
+        >
+          ×
+        </button>
+      </div>
+      <div id="orderRows"></div>
+      <p id="emptyCart" class="muted">
+        Your order is empty. Add a product to get started.
+      </p>
+      <p class="order-total">
+        <span>Estimated product total</span
+        ><strong id="orderTotal">GHS 0.00</strong>
+      </p>
+      <form id="orderForm">
+        <label
+          >Your name<input
+            id="customerName"
+            name="name"
+            required
+            maxlength="100"
+            autocomplete="name"
+            placeholder="Full name" /></label
+        ><label
+          >Phone number<input
+            id="customerPhone"
+            name="phone"
+            type="tel"
+            required
+            maxlength="25"
+            autocomplete="tel"
+            placeholder="e.g. 024 123 4567"
+            minlength="9"
+            inputmode="tel" /></label
+        ><label
+          >Delivery area or pickup note (optional)<textarea
+            id="location"
+            name="note"
+            maxlength="300"
+            rows="2"
+            placeholder="Where should we deliver, or will you collect?"
+          ></textarea>
+        </label>
+        <p class="muted">
+          Your name, phone number and order are saved for Jufelix staff to
+          contact you. This request does not reserve stock. We’ll confirm
+          availability, payment and delivery with you.
+        </p>
+        <button id="send" type="submit" class="checkout-button" disabled>
+          Send order request
+        </button>
+      </form>
+      <p id="orderMessage" role="status" aria-live="polite"></p>
+      <a
+        class="order-help"
+        href="https://wa.me/233244252983"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Need help? Contact our team</a
+      >
+    </dialog>
+    <script src="config/firebase-config.js?v=1301"></script>
+    <script src="config/shop-config.js?v=20261231"></script>
+    <script type="module" src="js/modules/catalogue.js?v=20261231"></script>
+  </body>
+</html>

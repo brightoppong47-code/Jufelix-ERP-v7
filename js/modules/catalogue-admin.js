@@ -83,3 +83,9 @@ function confirmPublication(count){
  document.body.append(dialog);dialog.showModal();
  });
 }
+
+$("shareStore").addEventListener("click",async()=>{
+ const url=new URL("catalogue.html",location.href).href;
+ try {await navigator.clipboard.writeText(url);$("shareMessage").textContent="Store link copied. Share it with your customers.";}
+ catch {$("shareMessage").textContent="Your store link: "+url;}
+});

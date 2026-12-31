@@ -151,7 +151,7 @@
                         </strong>
 
                         <span>
-                            ERP v7.0 Professional
+                            Business workspace
                         </span>
 
                     </div>
@@ -250,8 +250,11 @@
 
 
                 ${normalizeRole(user.role) === "admin" ? `
+                <a href="online-orders.html" class="sidebar-link" data-page="online-orders.html">
+                    <span class="sidebar-link-icon">🛍️</span><span>Online Orders</span>
+                </a>
                 <a href="catalogue-admin.html" class="sidebar-link" data-page="catalogue-admin.html">
-                    <span class="sidebar-link-icon">🛍️</span><span>Publish Catalogue</span>
+                    <span class="sidebar-link-icon">🛍️</span><span>Online Store</span>
                 </a>
                 ` : ""}
                 <a

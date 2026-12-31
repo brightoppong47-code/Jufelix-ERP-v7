@@ -1,0 +1,354 @@
+/* Shared presentation only. Existing theme choices and module behavior are retained. */
+body {
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+body:has(#sidebar) {
+  background: var(--background, #f5f7fb);
+  color: var(--text-color, #172033);
+}
+body:has(#sidebar) :is(button, input, select, textarea) {
+  font-family: inherit;
+  touch-action: manipulation;
+}
+body:has(#sidebar)
+  :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    select,
+    textarea
+  ) {
+  font-size: 16px;
+  max-width: 100%;
+  border-radius: 10px;
+  min-height: 44px;
+  color: var(--text-color, #172033);
+  background: var(--surface, #fff);
+}
+body:has(#sidebar) :is(button, .btn) {
+  min-height: 44px;
+  transition:
+    background-color 0.15s,
+    box-shadow 0.15s;
+  touch-action: manipulation;
+}
+body:has(#sidebar) :is(button, .btn):disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+body:has(#sidebar)
+  :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--primary, #5b168d);
+  outline-offset: 3px;
+}
+body:has(#sidebar) :is(h1, h2, h3) {
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+body:has(#sidebar)
+  :is(.page-content, .dashboard-page, .inventory-page, .sales-page) {
+  min-width: 0;
+}
+body:has(#sidebar)
+  :is(
+    .stat-card,
+    .summary-card,
+    .inventory-summary-card,
+    .dashboard-panel,
+    .inventory-panel,
+    .sales-panel,
+    .card
+  ) {
+  border-radius: 18px;
+  box-shadow: 0 3px 16px #17203308;
+  border: 1px solid var(--border-color, #dfe5ee);
+}
+body:has(#sidebar) :is(.stat-card, .summary-card, .inventory-summary-card) {
+  border-top: 3px solid var(--primary, #5b168d);
+}
+body:has(#sidebar)
+  :is(.table-wrapper, .dashboard-table-wrapper, .inventory-table-wrapper) {
+  overflow: auto;
+  overscroll-behavior-inline: contain;
+  border-radius: 12px;
+  scrollbar-width: thin;
+}
+body:has(#sidebar) th {
+  font-weight: 700;
+  white-space: nowrap;
+}
+body:has(#sidebar) :is(td, th) {
+  line-height: 1.5;
+}
+body:has(#sidebar) tbody tr:hover {
+  background: color-mix(
+    in srgb,
+    var(--primary, #5b168d) 4%,
+    var(--surface, #fff)
+  );
+}
+body:has(#sidebar) :is(.quick-action, .sidebar-link) {
+  border-radius: 10px;
+}
+body:has(#sidebar) .sidebar-link {
+  min-height: 46px;
+}
+body:has(#sidebar) .sidebar-link.active {
+  box-shadow: inset 3px 0 #efd181;
+}
+body:has(#sidebar) .sidebar-link[aria-current="page"] {
+  font-weight: 800;
+}
+#sidebar .sidebar-navigation {
+  padding-bottom: 20px;
+}
+#sidebar .sidebar-brand-text span {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+#sidebar.sidebar {
+  height: 100dvh;
+}
+body:has(#sidebar) .topbar-inner {
+  gap: 12px;
+  box-shadow: none;
+}
+.ui-connection {
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  color: var(--muted, #657084);
+}
+.ui-connection::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #17805a;
+}
+.ui-connection.offline::before {
+  background: #b77a18;
+}
+.ui-skip {
+  position: fixed;
+  top: 8px;
+  left: 12px;
+  z-index: 4000;
+  padding: 10px 16px;
+  background: var(--surface, #fff);
+  color: var(--text-color, #172033);
+  border-radius: 8px;
+  transform: translateY(-160%);
+}
+.ui-skip:focus {
+  transform: none;
+}
+.nav-search {
+  margin: 12px 14px 0;
+  display: block;
+}
+.nav-search span {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: #fff;
+}
+#sidebar .nav-search input {
+  width: 100%;
+  background: #ffffff18;
+  color: #fff;
+  border: 1px solid #ffffff55;
+  padding: 9px 11px;
+  min-height: 42px;
+}
+#sidebar .nav-search input::placeholder {
+  color: #ffffffbb;
+}
+#sidebar .nav-search input:focus-visible {
+  outline-color: #efd181;
+}
+.nav-empty {
+  margin: 12px 18px;
+  color: #fff;
+  font-size: 13px;
+}
+body.sidebar-menu-open {
+  overflow: hidden;
+}
+.orders-page {
+  max-width: 1320px;
+  margin: auto;
+  padding: clamp(16px, 3vw, 32px);
+}
+.orders-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.orders-heading h1 {
+  margin: 0 0 8px;
+}
+.orders-heading p {
+  margin: 0;
+  color: var(--muted, #657084);
+}
+.orders-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+  background: var(--surface, #fff);
+  border-radius: 16px;
+}
+.orders-filters label {
+  flex: 1;
+  min-width: 180px;
+  font-weight: 650;
+}
+.orders-filters input,
+.orders-filters select {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border-color, #dfe5ee);
+  margin-top: 6px;
+}
+.order-card {
+  padding: 20px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border-color, #dfe5ee);
+  border-radius: 18px;
+  background: var(--surface, #fff);
+}
+.order-card header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.order-card h2 {
+  font-size: 19px;
+  margin: 0;
+}
+.order-card ul {
+  padding-left: 20px;
+}
+.order-card p {
+  overflow-wrap: anywhere;
+}
+.order-card button,
+.orders-page button,
+.orders-page .btn {
+  border: 0;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--primary, #5b168d);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+.order-card select {
+  padding: 8px;
+  margin-right: 10px;
+  border: 1px solid var(--border-color, #dfe5ee);
+}
+.order-status {
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 30px;
+  padding: 5px 12px;
+  background: var(--background, #f5f7fb);
+}
+.orders-message {
+  padding: 14px;
+  background: var(--surface, #fff);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 900px) {
+  #sidebar.sidebar {
+    height: 100dvh !important;
+  }
+  body:has(#sidebar) :is(.dashboard-page, .inventory-page, .sales-page) {
+    padding: 18px 14px;
+  }
+  body:has(#sidebar) .main-content {
+    min-width: 0;
+  }
+  body:has(#sidebar)
+    :is(.dashboard-title h1, .page-header h1, .inventory-header h1) {
+    font-size: 27px;
+  }
+  .ui-connection {
+    font-size: 11px;
+  }
+}
+@media (max-width: 540px) {
+  body:has(#sidebar)
+    :is(.dashboard-grid, .summary-grid, .inventory-summary-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  body:has(#sidebar) :is(.stat-card, .summary-card, .inventory-summary-card) {
+    padding: 14px;
+  }
+  body:has(#sidebar) .topbar-inner {
+    padding: 10px 12px;
+  }
+  .ui-connection {
+    display: none;
+  }
+  body:has(#sidebar) :is(.form-actions, .inventory-form-actions) {
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  body:has(#sidebar) *,
+  body:has(#sidebar) *::before,
+  body:has(#sidebar) *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Sign-in shares the same readable controls without changing authentication. */
+.login-page .login-card {
+  border-radius: 22px;
+  box-shadow: 0 12px 36px #1720330c;
+}
+.login-page :is(input, button) {
+  font-family: inherit;
+  min-height: 48px;
+  font-size: 16px;
+  touch-action: manipulation;
+}
+.login-page :is(a, button, input):focus-visible {
+  outline: 3px solid var(--primary, #5b168d);
+  outline-offset: 3px;
+}
+.login-page .login-card h1 {
+  letter-spacing: -0.04em;
+}
+@media (max-width: 600px) {
+  .login-page .login-form-section {
+    padding: 28px 16px !important;
+  }
+  .login-page .login-card {
+    padding: 26px 20px !important;
+  }
+}
